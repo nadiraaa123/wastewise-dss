@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Rekomendasi Armada - WasteWise DSS{% endblock %}
+{% block page_title %}Rekomendasi Armada{% endblock %}
+{% block page_subtitle %}Optimalisasi distribusi armada berdasarkan prediksi volume sampah harian.{% endblock %}
+
+{% block content %}
+<section class="grid grid-cols-1 md:grid-cols-4 gap-stack-md mb-gutter">
+<div class="soft-card p-card-padding">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Total Prediksi Sampah</p>
+<div class="flex items-end gap-2">
+<h3 class="text-headline-md font-headline-md">{{ fleet_summary.total_prediksi |default:'7.821' }} <span class="text-body-md font-normal text-on-surface-variant">ton</span></h3>
+<span class="text-secondary font-label-sm text-label-sm mb-1 flex items-center"><span class="material-symbols-outlined text-sm">arrow_upward</span> 12%</span>
+</div>
+</div>
+<div class="soft-card p-card-padding">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Armada Tersedia</p>
+<h3 class="text-headline-md font-headline-md">{{ fleet_summary.armada_tersedia |default:'148' }} <span class="text-body-md font-normal text-on-surface-variant">unit</span></h3>
+<p class="text-secondary font-label-sm text-label-sm mt-1">Siap beroperasi</p>
+</div>
+<div class="soft-card p-card-padding">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Armada Dibutuhkan</p>
+<h3 class="text-headline-md font-headline-md">{{ fleet_summary.armada_dibutuhkan |default:'166' }} <span class="text-body-md font-normal text-on-surface-variant">unit</span></h3>
+<p class="text-error font-label-sm text-label-sm mt-1">Kekurangan {{ fleet_summary.kekurangan |default:'18' }} unit</p>
+</div>
+<div class="soft-card p-card-padding">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Wilayah Kritis</p>
+<h3 class="text-headline-md font-headline-md">{{ fleet_summary.wilayah_kritis |default:'6' }} <span class="text-body-md font-normal text-on-surface-variant">wilayah</span></h3>
+<p class="text-error font-label-sm text-label-sm mt-1">Prioritas penanganan segera</p>
+</div>
+</section>
+
+<div class="soft-card overflow-hidden mb-section-gap">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30">
+<h4 class="font-headline-sm text-headline-sm">Daftar Rekomendasi Distribusi Armada</h4>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+<span class="text-label-md font-label-md">Filter</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+<span class="text-label-md font-label-md">Export</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scroll">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="p-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Wilayah (District)</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Prediksi Sampah (ton)</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Armada Tersedia</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Armada Dibutuhkan</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Selisih (Unit)</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Rekomendasi Tindakan</th>
+</tr>
+</thead>
+<tbody>
+{% for row in fleet_table %}
+<tr class="hover:bg-surface-container-low/20 transition-colors border-b border-outline-variant{% if row.kritis %} bg-error-container/5{% endif %}">
+<td class="p-4 font-label-md text-label-md font-bold">{{ row.wilayah }}</td>
+<td class="p-4 text-body-md font-body-md">{{ row.prediksi }}</td>
+<td class="p-4 text-body-md font-body-md text-center">{{ row.tersedia }}</td>
+<td class="p-4 text-body-md font-body-md text-center font-bold">{{ row.dibutuhkan }}</td>
+<td class="p-4 text-body-md font-body-md text-center font-bold text-error">{{ row.selisih }}</td>
+<td class="p-4">
+<span class="px-3 py-1 rounded-full {% if row.kritis %}bg-error-container{% else %}bg-error-container/50{% endif %} text-on-error-container text-label-sm font-label-sm">{{ row.aksi }}</span>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+<tfoot>
+<tr class="bg-surface-container-low font-bold">
+<td class="p-4 text-label-md font-label-md">Total</td>
+<td class="p-4 text-label-md font-label-md">{{ fleet_summary.total_prediksi_raw |default:'7.971' }}</td>
+<td class="p-4 text-label-md font-label-md text-center">{{ fleet_summary.total_tersedia |default:'126' }}</td>
+<td class="p-4 text-label-md font-label-md text-center">{{ fleet_summary.total_dibutuhkan |default:'162' }}</td>
+<td class="p-4 text-label-md font-label-md text-center text-error">{{ fleet_summary.total_selisih |default:'-36' }}</td>
+<td class="p-4"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+
+<div class="flex flex-col md:flex-row justify-between items-start gap-gutter">
+<div class="flex-1 bg-primary-container/10 p-card-padding rounded-2xl border border-primary-container flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<h5 class="font-bold text-on-primary-container">Analisis AI: Optimalisasi Rute</h5>
+<p class="text-body-md text-on-primary-container">Sistem mendeteksi lonjakan signifikan di Jakarta Timur. Disarankan untuk menarik 8 unit dari cadangan pool Pulo Gebang dan 10 unit dari mitra operasional untuk menutupi selisih.</p>
+</div>
+</div>
+<div class="w-full md:w-auto">
+<button class="w-full md:w-auto px-10 py-4 bg-primary text-on-primary rounded-2xl font-bold flex items-center justify-center gap-3 shadow-lg hover:scale-[1.02] active:scale-95 transition-all" onclick="if(confirm('Konfirmasi alokasi armada sekarang?')){ window.location.href='{% url 'dashboard' %}'; }" type="button">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span>Allocate Fleet</span>
+</button>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/fleet.js' %}"></script>
+{% endblock %}

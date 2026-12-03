@@ -1,0 +1,428 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WasteWise DSS | DLH DKI Jakarta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#a3e635",
+                        "on-primary-container": "#416400",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c8c5ca",
+                        "surface-dim": "#dadada",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary-fixed-variant": "#47464a",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-fixed": "#121f00",
+                        "on-primary-fixed-variant": "#334f00",
+                        "on-secondary-fixed-variant": "#2e4f00",
+                        "on-background": "#1a1c1c",
+                        "outline": "#727a64",
+                        "on-tertiary-container": "#5a595d",
+                        "primary": "#446900",
+                        "surface-container": "#eeeeee",
+                        "inverse-primary": "#98da27",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#424936",
+                        "on-secondary-container": "#416e00",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "inverse-on-surface": "#f0f1f1",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#c2cab0",
+                        "tertiary-container": "#d4d1d5",
+                        "surface": "#f9f9f9",
+                        "on-secondary-fixed": "#0f2000",
+                        "tertiary": "#5f5e61",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#bbf37c",
+                        "secondary": "#3e6a00",
+                        "primary-fixed-dim": "#98da27",
+                        "on-tertiary-fixed": "#1b1b1e",
+                        "primary-fixed": "#b2f746",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#a0d663",
+                        "surface-variant": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-container": "#b9f079",
+                        "inverse-surface": "#2f3131",
+                        "surface-tint": "#446900",
+                        "tertiary-fixed": "#e4e1e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "card-padding": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1.5rem",
+                        "section-gap": "2rem",
+                        "container-margin": "2rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0px 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+        .hero-pattern {
+            background-color: #f9f9f9;
+            background-image: radial-gradient(#a3e635 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+        .nav-link { position: relative; }
+        .nav-link.active-link { color: #446900; font-weight: 700; }
+        .nav-link.active-link::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; bottom: -22px;
+            height: 2px;
+            background: #446900;
+        }
+        section[id] { scroll-margin-top: 80px; }
+    </style>
+<link href="{% static 'css/chatbot.css' %}" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-b border-transparent flex justify-between items-center px-container-margin w-full h-16 transition-all duration-300" id="main-nav">
+<a class="flex items-center gap-2" href="#home">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="text-headline-sm font-bold text-on-surface dark:text-on-surface-variant">DLH DKI Jakarta</span>
+</a>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="nav-link active-link text-label-md font-label-md h-full flex items-center" href="#home">Home</a>
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md h-full flex items-center" href="{% url 'dashboard' %}">Dashboard</a>
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md h-full flex items-center" href="#about">About</a>
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md h-full flex items-center" href="#features">Features</a>
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md h-full flex items-center" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors md:hidden" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl font-bold text-label-md hover:opacity-90 active:scale-95 transition-all" onclick="window.location.href='{% url 'dashboard' %}'" type="button">
+                Buka Dashboard
+            </button>
+</div>
+</nav>
+<div class="fixed inset-x-0 top-16 z-40 bg-surface border-b border-outline-variant shadow-lg hidden flex-col p-4 gap-1 md:hidden" id="mobile-menu">
+<a class="px-4 py-3 rounded-lg hover:bg-surface-container-low text-body-md font-medium" href="#home">Home</a>
+<a class="px-4 py-3 rounded-lg hover:bg-surface-container-low text-body-md font-medium" href="{% url 'dashboard' %}">Dashboard</a>
+<a class="px-4 py-3 rounded-lg hover:bg-surface-container-low text-body-md font-medium" href="#about">About</a>
+<a class="px-4 py-3 rounded-lg hover:bg-surface-container-low text-body-md font-medium" href="#features">Features</a>
+<a class="px-4 py-3 rounded-lg hover:bg-surface-container-low text-body-md font-medium" href="#contact">Contact</a>
+</div>
+<main class="pt-16">
+<section class="hero-pattern min-h-[90vh] flex flex-col items-center justify-center pb-24 px-container-margin" id="home">
+<div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8 animate-fade-in">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container">
+<span class="material-symbols-outlined text-primary text-[18px]">auto_awesome</span>
+<span class="text-primary font-label-sm text-label-sm">AI-POWERED WASTE MANAGEMENT</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface leading-tight lg:text-[56px] lg:leading-[1.1]">
+                        Predict Waste <span class="text-primary">Before It Happens</span>
+</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">
+                        Sistem Pendukung Keputusan untuk memprediksi volume sampah dan membantu pengelolaan operasional menjadi lebih efektif dan responsif bagi DKI Jakarta.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-[16px] font-bold text-body-md flex items-center gap-2 soft-shadow hover:scale-105 transition-transform" onclick="window.location.href='{% url 'dashboard' %}'" type="button">
+                            View Dashboard
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<a class="bg-white border border-outline-variant text-on-surface px-8 py-4 rounded-[16px] font-bold text-body-md hover:bg-surface-container-low transition-colors" href="#about">
+                            Learn More
+                        </a>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-container/10 blur-3xl rounded-full"></div>
+<img alt="Modern Jakarta Cityscape Illustration" class="relative z-10 w-full rounded-3xl soft-shadow group-hover:scale-[1.02] transition-transform duration-500" src="https://wallpapercat.com/w/full/d/a/c/1575193-2700x1548-desktop-hd-jakarta-wallpaper.jpg"/>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-container-margin max-w-7xl mx-auto" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container">
+<span class="material-symbols-outlined text-primary text-[18px]">info</span>
+<span class="text-primary font-label-sm text-label-sm">TENTANG WASTEWISE DSS</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface leading-tight">Dibangun untuk operasional DLH DKI Jakarta</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+                            WasteWise DSS adalah sistem pendukung keputusan berbasis AI yang dikembangkan untuk Dinas Lingkungan Hidup Provinsi DKI Jakarta. Platform ini menggabungkan data historis, kondisi cuaca, dan kalender event kota untuk memprediksi volume sampah harian di lima wilayah administrasi dan Kepulauan Seribu.
+                        </p>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                            Tujuannya sederhana: membantu petugas lapangan dan supervisor mengambil keputusan alokasi armada lebih cepat, sebelum penumpukan terjadi &mdash; bukan sesudahnya.
+                        </p>
+<div class="grid grid-cols-2 gap-6 pt-4">
+<div>
+<p class="text-headline-md font-headline-md text-primary">6</p>
+<p class="text-body-sm text-on-surface-variant">Wilayah termonitor</p>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-primary">98.4%</p>
+<p class="text-body-sm text-on-surface-variant">Akurasi prediksi rata-rata*</p>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-primary">7 Hari</p>
+<p class="text-body-sm text-on-surface-variant">Rentang proyeksi volume</p>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-primary">24/7</p>
+<p class="text-body-sm text-on-surface-variant">Pemantauan live</p>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant/70 italic">*Data simulasi untuk keperluan demo, belum terhubung ke model produksi.</p>
+</div>
+<div class="lg:col-span-7 grid grid-cols-2 gap-4">
+<div class="bg-white rounded-[20px] soft-shadow border border-outline-variant p-6 space-y-2">
+<span class="material-symbols-outlined text-primary text-[28px]">flag</span>
+<h4 class="text-headline-sm font-headline-sm">Misi</h4>
+<p class="text-body-sm text-on-surface-variant">Mewujudkan tata kelola sampah yang responsif dan berbasis data di seluruh DKI Jakarta.</p>
+</div>
+<div class="bg-white rounded-[20px] soft-shadow border border-outline-variant p-6 space-y-2 mt-8">
+<span class="material-symbols-outlined text-primary text-[28px]">groups</span>
+<h4 class="text-headline-sm font-headline-sm">Untuk Siapa</h4>
+<p class="text-body-sm text-on-surface-variant">Supervisor lapangan, koordinator logistik, dan pengambil kebijakan DLH.</p>
+</div>
+<div class="bg-white rounded-[20px] soft-shadow border border-outline-variant p-6 space-y-2">
+<span class="material-symbols-outlined text-primary text-[28px]">precision_manufacturing</span>
+<h4 class="text-headline-sm font-headline-sm">Teknologi</h4>
+<p class="text-body-sm text-on-surface-variant">Model prediktif AI dipadukan data cuaca real-time dan kalender event kota.</p>
+</div>
+<div class="bg-white rounded-[20px] soft-shadow border border-outline-variant p-6 space-y-2 mt-8">
+<span class="material-symbols-outlined text-primary text-[28px]">handshake</span>
+<h4 class="text-headline-sm font-headline-sm">Kolaborasi</h4>
+<p class="text-body-sm text-on-surface-variant">Dikembangkan bersama tim operasional DLH DKI Jakarta.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-container-margin max-w-7xl mx-auto" id="features">
+<div class="text-center mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container mb-4">
+<span class="material-symbols-outlined text-primary text-[18px]">auto_awesome</span>
+<span class="text-primary font-label-sm text-label-sm">FITUR UTAMA</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">Operational Clarity through AI</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Meningkatkan efisiensi pengelolaan sampah melalui data presisi dan prediksi cerdas.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant flex flex-col justify-between group hover:border-primary-container transition-colors">
+<div class="mb-8">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">map</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2">Waste Prediction Map</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Visualisasi peta risiko penumpukan sampah secara real-time di seluruh wilayah DKI Jakarta berdasarkan analisis data historis.</p>
+</div>
+<div class="bg-surface-container-low h-48 rounded-xl overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-transparent"></div>
+<div class="p-4 flex items-center justify-center h-full">
+<span class="text-label-sm font-label-sm text-outline">Peta Prediksi Terintegrasi</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant group hover:border-primary-container transition-colors">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">trending_up</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2">Volume Forecast</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Prediksi volume sampah harian dengan akurasi tinggi hingga 7 hari ke depan untuk persiapan logistik.</p>
+</div>
+<div class="md:col-span-4 bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant group hover:border-primary-container transition-colors">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">local_shipping</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2">Fleet Recommendation</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Optimasi armada pengangkut sampah berdasarkan tingkat urgensi wilayah untuk penghematan bahan bakar.</p>
+</div>
+<div class="md:col-span-8 bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant flex flex-col md:flex-row gap-8 items-center group hover:border-primary-container transition-colors">
+<div class="flex-1">
+<div class="w-12 h-12 bg-error-container/20 rounded-xl flex items-center justify-center mb-4 text-error">
+<span class="material-symbols-outlined text-[28px]">notifications_active</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2">Early Warning Alerts</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Pemberitahuan instan untuk lonjakan sampah mendadak akibat event besar atau cuaca ekstrem di Jakarta.</p>
+</div>
+<div class="flex-shrink-0">
+<div class="bg-error-container/10 p-4 rounded-xl border border-error-container flex flex-col gap-2">
+<div class="flex items-center gap-2 text-error text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                                WASPADA: GBK AREA
+                            </div>
+<div class="text-[10px] text-on-error-container">Lonjakan +40% diprediksi besok</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-container-margin max-w-7xl mx-auto">
+<div class="bg-on-primary-fixed text-on-primary-fixed-variant rounded-[32px] p-12 lg:p-24 relative overflow-hidden text-center lg:text-left flex flex-col lg:flex-row items-center gap-12">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/20 blur-[100px] rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-primary-container/10 blur-[120px] rounded-full"></div>
+<div class="relative z-10 lg:w-2/3">
+<h2 class="text-headline-lg font-headline-lg text-white mb-6 lg:text-[48px]">Support Cleaner and Smarter Waste Management</h2>
+<p class="text-body-lg font-body-lg text-primary-fixed-dim/80 max-w-xl mb-12">
+                        Bergabunglah dalam inisiatif digital untuk Jakarta yang lebih bersih. Akses portal dashboard untuk monitoring dan pelaporan strategis.
+                    </p>
+<button class="bg-primary-container text-on-primary-container px-10 py-5 rounded-[20px] font-bold text-body-lg flex items-center gap-3 mx-auto lg:mx-0 hover:scale-105 active:scale-95 transition-all" onclick="window.location.href='{% url 'dashboard' %}'" type="button">
+                        Get Started
+                        <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+<div class="relative z-10 lg:w-1/3 flex justify-center">
+<div class="w-48 h-48 bg-primary-container/10 rounded-full flex items-center justify-center border border-primary-container/30">
+<span class="material-symbols-outlined text-[80px] text-primary-container" style="font-variation-settings: 'FILL' 1;">recycling</span>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-container-margin max-w-7xl mx-auto" id="contact">
+<div class="text-center mb-12">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container mb-4">
+<span class="material-symbols-outlined text-primary text-[18px]">contact_mail</span>
+<span class="text-primary font-label-sm text-label-sm">CONTACT</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">Hubungi Tim DLH DKI Jakarta</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto">Punya pertanyaan seputar akses sistem atau kerja sama data? Hubungi kami melalui kanal berikut.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant flex flex-col items-center text-center gap-3">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">mail</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm">Email</h4>
+<p class="text-body-sm text-on-surface-variant">info@dlh.jakarta.go.id</p>
+</div>
+<div class="bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant flex flex-col items-center text-center gap-3">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">call</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm">Telepon</h4>
+<p class="text-body-sm text-on-surface-variant">(021) 382 7545</p>
+</div>
+<div class="bg-white p-card-padding rounded-[20px] soft-shadow border border-outline-variant flex flex-col items-center text-center gap-3">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">location_on</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm">Kantor</h4>
+<p class="text-body-sm text-on-surface-variant">Jl. Casablanca Kav. 1, Jakarta Selatan</p>
+</div>
+</div>
+<div class="text-center mt-10">
+<a class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-[16px] font-bold text-body-md hover:opacity-90 transition-all" href="{% url 'dashboard' %}">
+                    Buka Dashboard Sekarang
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container dark:bg-surface-container-highest border-t border-outline-variant w-full py-12 px-container-margin transition-colors">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+<div class="space-y-4 max-w-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="text-label-md font-bold text-primary">DLH DKI Jakarta</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                        Dinas Lingkungan Hidup Provinsi DKI Jakarta berkomitmen untuk mewujudkan tata kelola sampah yang berkelanjutan melalui teknologi AI terdepan.
+                    </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="space-y-4">
+<h4 class="text-label-sm font-bold uppercase tracking-widest text-on-surface">Navigasi</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#home">Home</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="{% url 'dashboard' %}">Dashboard</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#about">About</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#features">Features</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#contact">Contact</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-label-sm font-bold uppercase tracking-widest text-on-surface">Informasi</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#">Help Center</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all text-body-sm" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-label-sm font-bold uppercase tracking-widest text-on-surface">Kontak</h4>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+                                info@dlh.jakarta.go.id
+                            </li>
+<li class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-[16px]">call</span>
+                                (021) 382 7545
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant">© 2026 Dinas Lingkungan Hidup DKI Jakarta. All Rights Reserved.</span>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+</div>
+</footer>
+<script src="{% static 'js/landing.js' %}"></script>
+{% csrf_token %}
+<script src="{% static 'js/chatbot.js' %}"></script>
+</body>
+</html>

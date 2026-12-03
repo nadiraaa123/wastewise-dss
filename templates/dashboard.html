@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - WasteWise DSS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Ringkasan kondisi prediksi sampah hari ini.{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="soft-card p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/20 rounded-lg text-primary">
+<span class="material-symbols-outlined">delete_sweep</span>
+</div>
+{% if kpi.pct_change is not None %}<span class="text-label-sm px-2 py-1 {% if kpi.pct_change < 0 %}bg-error-container/10 text-error{% else %}bg-primary-container/20 text-primary{% endif %} rounded-full">{{ kpi.pct_change }}%</span>{% endif %}
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Prediksi Total Sampah</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-headline-md font-bold">{{ kpi.total_prediksi_ton|floatformat:1 }}</h3>
+<span class="text-body-sm text-on-surface-variant">ton</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-2">{% if kpi.total_kemarin_ton %}v.s kemarin ({{ kpi.total_kemarin_ton|floatformat:1 }} ton){% else %}Data tanggal {{ kpi.tanggal_data }}{% endif %}</p>
+</div>
+<div class="soft-card p-card-padding border-l-4 border-l-error">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container/20 rounded-lg text-error">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Wilayah Risiko Tinggi</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-headline-md font-bold text-error">{{ kpi.wilayah_risiko_tinggi }}</h3>
+<span class="text-body-sm text-on-surface-variant">wilayah</span>
+</div>
+<p class="text-body-sm text-error font-medium mt-2">Perlu perhatian segera</p>
+</div>
+<div class="soft-card p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Armada Tersedia</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-headline-md font-bold">{{ kpi.armada_tersedia }}</h3>
+<span class="text-body-sm text-on-surface-variant">unit</span>
+</div>
+<p class="text-body-sm text-secondary font-medium mt-2">Siap digunakan</p>
+</div>
+<div class="soft-card p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/20 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">notification_important</span>
+</div>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Peringatan Aktif</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-headline-md font-bold">{{ kpi.wilayah_risiko_tinggi }}</h3>
+<span class="text-body-sm text-on-surface-variant">peringatan</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-2 hover:text-primary transition-colors cursor-pointer" onclick="window.location.href='{% url 'alerts' %}'">Lihat detail →</p>
+</div>
+</div>
+<div class="bento-grid">
+<div class="col-span-12 lg:col-span-8 soft-card relative overflow-hidden group">
+<div class="absolute top-6 left-6 z-10">
+<h4 class="text-headline-sm font-bold text-on-surface bg-white/80 backdrop-blur px-3 py-1 rounded-lg">Peta Prediksi Sampah</h4>
+<p class="text-body-sm text-on-surface-variant bg-white/80 backdrop-blur px-3 py-1 rounded-lg mt-1">Status Kepadatan per Wilayah Kota</p>
+</div>
+<div class="absolute top-6 right-6 z-10 flex flex-col gap-2">
+<button class="w-10 h-10 bg-white border border-outline-variant shadow-sm rounded-lg flex items-center justify-center hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined">add</span></button>
+<button class="w-10 h-10 bg-white border border-outline-variant shadow-sm rounded-lg flex items-center justify-center hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined">remove</span></button>
+<button class="w-10 h-10 bg-white border border-outline-variant shadow-sm rounded-lg flex items-center justify-center hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined">my_location</span></button>
+</div>
+<div class="w-full h-[500px] bg-surface-container-low relative">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoAPG7e-VRwZvL488AsdYIdjsxk47meGRM0EoGHVtOR49A22oEgT5c012zaJ6LwR4YBPMm1ZHNOk1xhxURReIpiCgaPROrjixQr1dykFAC7_FlGRlFDL1oVJkY63gGuYyo14WcHbOb_KY9qAqQ3vdi0Cp6pdDchT6JSmhzZ6WvwZlbPbqRUNe8wbL1q7DUeZBuVJWCJ6UDvFgARlVleQYZRLANpGSS3X-uLO4G-AkfHAKzcA9vEBGx2Q"/>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+<div class="bg-white p-4 rounded-xl shadow-lg border border-outline-variant min-w-[200px]">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-bold">Jakarta Timur</span>
+<span class="w-3 h-3 bg-error rounded-full"></span>
+</div>
+<div class="space-y-1">
+<p class="text-body-sm flex justify-between">Prediksi: <span class="font-bold">2.608,4 ton</span></p>
+<p class="text-body-sm flex justify-between">Risiko: <span class="text-error font-bold">Sangat Tinggi</span></p>
+</div>
+<div class="mt-3 pt-3 border-t border-outline-variant text-center">
+<p class="text-label-sm text-primary font-bold">Klik untuk detail</p>
+</div>
+</div>
+<div class="w-3 h-3 bg-white border-b border-r border-outline-variant transform rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+</div>
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-outline-variant">
+<p class="text-label-sm mb-3">Tingkat Risiko</p>
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="text-body-sm">Sangat Tinggi</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-orange-500"></div>
+<span class="text-body-sm">Tinggi</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<span class="text-body-sm">Sedang</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-body-sm">Rendah</span>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-primary text-primary rounded-lg text-label-sm font-bold hover:bg-primary-container/10 transition-all" onclick="window.location.href='{% url 'prediction_map' %}'" type="button">Lihat Peta Lengkap</button>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="soft-card p-card-padding flex-1">
+<div class="flex justify-between items-center mb-4">
+<h4 class="text-label-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">priority_high</span>
+                            Wilayah Prioritas
+                        </h4>
+<button class="text-primary text-label-sm font-bold" type="button">Lihat Semua</button>
+</div>
+<div class="space-y-4">
+{% for r in top_regions %}
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer" onclick="window.location.href='{% url 'region_detail' kode_wilayah=r.key %}'">
+<div class="flex items-center gap-3">
+<span class="text-label-md font-bold text-on-surface-variant">{{ forloop.counter }}.</span>
+<span class="text-body-md font-medium">{{ r.name }}</span>
+</div>
+<span class="text-label-sm font-bold {% if r.risiko == 'Sangat Tinggi' %}text-error px-2 py-0.5 bg-error-container/20{% elif r.risiko == 'Tinggi' %}text-orange-600 px-2 py-0.5 bg-orange-100{% else %}text-on-surface-variant px-2 py-0.5 bg-surface-container-high{% endif %} rounded-md">Risiko {{ r.risiko }}</span>
+</div>
+{% endfor %}
+</div>
+<div class="mt-6 p-4 bg-primary-container/10 rounded-2xl border border-primary-container/30">
+<h5 class="text-label-sm font-bold text-primary mb-1">Saran Sistem:</h5>
+<p class="text-body-sm text-on-surface-variant leading-relaxed mb-4">Tambahkan 18 unit armada di 6 wilayah prioritas untuk mengantisipasi lonjakan sampah.</p>
+<button class="w-full bg-primary text-on-primary font-bold py-2 rounded-xl text-body-sm hover:scale-[0.98] transition-transform" onclick="window.location.href='{% url 'fleet' %}'" type="button">
+                            Alokasikan Armada
+                        </button>
+</div>
+</div>
+<div class="soft-card p-card-padding h-[220px] flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h4 class="text-label-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error">campaign</span>
+                            Peringatan Terbaru
+                        </h4>
+<span class="text-label-sm px-2 py-0.5 bg-error text-white rounded-full">3 Baru</span>
+</div>
+<div class="space-y-3 overflow-y-auto custom-scroll pr-1 flex-1">
+<div class="flex gap-3 p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border-b border-outline-variant/30 pb-3" onclick="window.location.href='{% url 'alerts' %}'">
+<div class="w-8 h-8 rounded-lg bg-error-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error text-[18px]">trending_up</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-label-sm font-bold">Waste Surge</p>
+<span class="text-body-sm text-on-surface-variant">10m lalu</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-1">Lonjakan di 6 wilayah prio...</p>
+</div>
+</div>
+<div class="flex gap-3 p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border-b border-outline-variant/30 pb-3" onclick="window.location.href='{% url 'alerts' %}'">
+<div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-orange-600 text-[18px]">cloudy_snowing</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-label-sm font-bold">Heavy Rain</p>
+<span class="text-body-sm text-on-surface-variant">1j lalu</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-1">Hujan lebat diprediksi sore ini...</p>
+</div>
+</div>
+<div class="flex gap-3 p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer" onclick="window.location.href='{% url 'alerts' %}'">
+<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">calendar_month</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-label-sm font-bold">Event Besar</p>
+<span class="text-body-sm text-on-surface-variant">3j lalu</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-1">Konser GBK besok malam...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-8 soft-card p-card-padding">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h4 class="text-label-md font-bold text-on-surface">Tren Prediksi Volume Sampah (7 Hari)</h4>
+<p class="text-body-sm text-on-surface-variant">Estimasi akumulasi harian se-DKI Jakarta</p>
+</div>
+<select class="bg-white border border-outline-variant text-body-sm rounded-lg px-3 py-1 outline-none">
+<option>7 Hari Terakhir</option>
+<option>30 Hari Terakhir</option>
+</select>
+</div>
+<div class="h-[240px] w-full relative flex items-end justify-between gap-2 pt-10">
+<div class="absolute inset-x-0 bottom-0 top-10 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+</div>
+<svg class="absolute bottom-0 left-0 w-full h-[200px]" preserveaspectratio="none" viewbox="0 0 800 200">
+<defs>
+<lineargradient id="lineGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#A3E635" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#A3E635" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,150 Q100,80 200,120 T400,60 T600,100 T800,40" fill="none" stroke="#446900" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,150 Q100,80 200,120 T400,60 T600,100 T800,40 V200 H0 Z" fill="url(#lineGrad)"></path>
+<circle cx="100" cy="85" fill="#446900" r="5"></circle>
+<circle cx="200" cy="120" fill="#446900" r="5"></circle>
+<circle cx="400" cy="60" fill="#446900" r="5"></circle>
+<circle cx="600" cy="100" fill="#446900" r="5"></circle>
+<circle cx="800" cy="40" fill="#446900" r="5"></circle>
+</svg>
+<div class="flex justify-between w-full absolute bottom--6">
+<span class="text-body-sm text-on-surface-variant">8 Mei</span>
+<span class="text-body-sm text-on-surface-variant">9 Mei</span>
+<span class="text-body-sm text-on-surface-variant">10 Mei</span>
+<span class="text-body-sm text-on-surface-variant">11 Mei</span>
+<span class="text-body-sm text-on-surface-variant">12 Mei</span>
+<span class="text-body-sm text-on-surface-variant">13 Mei</span>
+<span class="text-body-sm text-on-surface-variant">14 Mei</span>
+</div>
+</div>
+<div class="flex items-center gap-6 mt-8">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-body-sm text-on-surface-variant">Prediksi Volume (ton)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="text-body-sm text-on-surface-variant">Aktual Kemarin</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 soft-card p-card-padding flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h4 class="text-label-md font-bold text-on-surface">Agenda Mendatang</h4>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="flex-1 space-y-4">
+<div class="p-4 bg-surface-container rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-xl flex flex-col items-center justify-center shadow-sm">
+<span class="text-label-sm font-bold text-primary">15</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Mei</span>
+</div>
+<div>
+<p class="text-label-md font-bold">Konser di GBK</p>
+<p class="text-body-sm text-on-surface-variant">Estimasi +45 ton sampah</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-xl flex flex-col items-center justify-center shadow-sm">
+<span class="text-label-sm font-bold text-primary">18</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Mei</span>
+</div>
+<div>
+<p class="text-label-md font-bold">Car Free Day</p>
+<p class="text-body-sm text-on-surface-variant">Sudirman - Thamrin</p>
+</div>
+</div>
+<div class="p-4 border-2 border-dashed border-outline-variant rounded-2xl flex items-center justify-center cursor-pointer hover:bg-surface-container transition-colors">
+<p class="text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                            Tambah Agenda Baru
+                        </p>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{% block title %}WasteWise DSS - DLH DKI Jakarta{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#a3e635",
+                        "on-primary-container": "#416400",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c8c5ca",
+                        "surface-dim": "#dadada",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary-fixed-variant": "#47464a",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-fixed": "#121f00",
+                        "on-primary-fixed-variant": "#334f00",
+                        "on-secondary-fixed-variant": "#2e4f00",
+                        "on-background": "#1a1c1c",
+                        "outline": "#727a64",
+                        "on-tertiary-container": "#5a595d",
+                        "primary": "#446900",
+                        "surface-container": "#eeeeee",
+                        "inverse-primary": "#98da27",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#424936",
+                        "on-secondary-container": "#416e00",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "inverse-on-surface": "#f0f1f1",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#c2cab0",
+                        "tertiary-container": "#d4d1d5",
+                        "surface": "#f9f9f9",
+                        "on-secondary-fixed": "#0f2000",
+                        "tertiary": "#5f5e61",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#bbf37c",
+                        "secondary": "#3e6a00",
+                        "primary-fixed-dim": "#98da27",
+                        "on-tertiary-fixed": "#1b1b1e",
+                        "primary-fixed": "#b2f746",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#a0d663",
+                        "surface-variant": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-container": "#b9f079",
+                        "inverse-surface": "#2f3131",
+                        "surface-tint": "#446900",
+                        "tertiary-fixed": "#e4e1e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "card-padding": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1.5rem",
+                        "section-gap": "2rem",
+                        "container-margin": "2rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-card { background: #FFFFFF; border-radius: 1.5rem; border: 1px solid #E5E7EB; box-shadow: 0px 4px 20px -2px rgba(0, 0, 0, 0.05); }
+        .nav-item-active { background-color: #a3e635; color: #416400; font-weight: 700; }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+    </style>
+<link href="{% static 'css/chatbot.css' %}" rel="stylesheet"/>
+{% block extra_head %}{% endblock %}
+</head>
+<body class="flex min-h-screen text-on-surface">
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant flex flex-col py-8 px-4 gap-stack-md z-50">
+<a href="{% url 'landing' %}" class="flex items-center gap-3 px-2 mb-2 group">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container font-bold">eco</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-bold text-primary leading-tight group-hover:underline">DLH DKI Jakarta</h1>
+<p class="text-body-sm text-on-surface-variant">AI Decision Support</p>
+</div>
+</a>
+<a href="{% url 'landing' %}" class="flex items-center gap-2 px-2 mb-6 text-body-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Kembali ke Beranda</span>
+</a>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="{% if active_page == 'dashboard' %}nav-item-active{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200" href="{% url 'dashboard' %}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">Dashboard</span>
+</a>
+<a class="{% if active_page == 'prediction_map' %}nav-item-active{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200" href="{% url 'prediction_map' %}">
+<span class="material-symbols-outlined">map</span>
+<span class="text-label-md">Peta Prediksi Sampah</span>
+</a>
+<a class="{% if active_page == 'fleet' %}nav-item-active{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200" href="{% url 'fleet' %}">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-md">Rekomendasi Armada</span>
+</a>
+<a class="{% if active_page == 'alerts' %}nav-item-active{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200" href="{% url 'alerts' %}">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md">Peringatan</span>
+</a>
+<a class="{% if active_page == 'report_history' %}nav-item-active{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200" href="{% url 'report_history' %}">
+<span class="material-symbols-outlined">description</span>
+<span class="text-label-md">Riwayat Laporan</span>
+</a>
+</nav>
+</aside>
+<main class="ml-[260px] flex-1 p-container-margin overflow-x-hidden">
+{% block header %}
+<header class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">{% block page_title %}Dashboard{% endblock %}</h2>
+<p class="text-body-md text-on-surface-variant">{% block page_subtitle %}Ringkasan kondisi prediksi sampah hari ini.{% endblock %}</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative" id="notif-wrapper">
+<button class="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors relative" id="notif-bell-btn" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-white" id="notif-dot"></span>
+</button>
+<div class="hidden absolute right-0 mt-3 w-[360px] bg-white border border-outline-variant rounded-2xl soft-card-shadow z-50 overflow-hidden" id="notif-panel">
+<div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+<h4 class="text-label-md font-bold text-on-surface">Notifikasi</h4>
+<button class="text-body-sm text-primary font-bold hover:underline" id="notif-mark-read" type="button">Tandai terbaca</button>
+</div>
+<div class="max-h-[360px] overflow-y-auto divide-y divide-outline-variant" id="notif-list"></div>
+<a class="block text-center py-3 text-label-md font-bold text-primary hover:bg-surface-container-low transition-colors" href="{% url 'alerts' %}">Lihat Semua Peringatan</a>
+</div>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="text-label-md font-bold text-on-surface">Supervisor</p>
+<p class="text-body-sm text-on-surface-variant">DLH DKI Jakarta</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE0qqZ7MedkeRwnckw9vE6fy4eipk4eZCVs_gPmTkgiEpydnoIugvkm6q_qSjNH2YxiFA08hXz6LK22vNZtFqf5FblVZavfhaQvJXy_NRGzsp6oRbBFkWAMdUo_-BL9E6Eoo2tKvGt8Irc5fUET8Pswnu6viRaGNfv1XXBLJHbTb6A"/>
+</div>
+</div>
+</div>
+</header>
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block footer %}
+<footer class="w-full py-8 mt-12 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-outline-variant">
+<p class="text-body-sm text-on-surface-variant">© 2026 Dinas Lingkungan Hidup DKI Jakarta. All Rights Reserved.</p>
+<p class="text-body-sm text-on-surface-variant">Data simulasi untuk keperluan pengembangan sistem.</p>
+</footer>
+{% endblock %}
+</main>
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/notifications.js' %}"></script>
+{% csrf_token %}
+<script src="{% static 'js/chatbot.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
+</body></html>

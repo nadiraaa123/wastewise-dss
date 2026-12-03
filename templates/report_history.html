@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+{% load waste_extras %}
+
+{% block title %}Riwayat Laporan - WasteWise DSS{% endblock %}
+{% block page_title %}Riwayat Laporan{% endblock %}
+{% block page_subtitle %}Pantau dan telusuri seluruh laporan pengangkutan sampah.{% endblock %}
+
+{% block content %}
+<section class="max-w-[1440px] mx-auto space-y-section-gap">
+<!-- Ringkasan Laporan -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="soft-card p-card-padding flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Laporan</p>
+<h3 class="font-headline-md text-headline-md" id="stat-total">0 Laporan</h3>
+</div>
+</div>
+<div class="soft-card p-card-padding flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Selesai</p>
+<h3 class="font-headline-md text-headline-md" id="stat-selesai">0 Laporan</h3>
+</div>
+</div>
+<div class="soft-card p-card-padding flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hourglass_top</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Diproses / Menunggu</p>
+<h3 class="font-headline-md text-headline-md" id="stat-proses">0 Laporan</h3>
+</div>
+</div>
+<div class="soft-card p-card-padding flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delete_sweep</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Volume Terkumpul</p>
+<h3 class="font-headline-md text-headline-md" id="stat-volume">0 Ton</h3>
+</div>
+</div>
+</div>
+
+<!-- Pencarian & Filter -->
+<div class="soft-card p-card-padding">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-4">
+<div class="flex-1 flex items-center bg-surface-container-low px-4 py-2.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-full outline-none" id="table-search" placeholder="Cari berdasarkan ID Laporan, lokasi, atau kecamatan..." type="text"/>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+<select class="bg-white border-outline-variant rounded-lg text-body-sm font-body-sm focus:ring-primary-container focus:border-primary h-11 w-full sm:w-48" id="filter-status">
+<option value="">Semua Status</option>
+<option value="Selesai">Selesai</option>
+<option value="Diproses">Diproses</option>
+<option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+<option value="Ditolak">Ditolak</option>
+</select>
+<select class="bg-white border-outline-variant rounded-lg text-body-sm font-body-sm focus:ring-primary-container focus:border-primary h-11 w-full sm:w-52" id="filter-wilayah">
+<option value="">Semua Wilayah</option>
+<option value="Jakarta Pusat">Jakarta Pusat</option>
+<option value="Jakarta Utara">Jakarta Utara</option>
+<option value="Jakarta Barat">Jakarta Barat</option>
+<option value="Jakarta Selatan">Jakarta Selatan</option>
+<option value="Jakarta Timur">Jakarta Timur</option>
+<option value="Kepulauan Seribu">Kepulauan Seribu</option>
+</select>
+<button class="h-11 px-4 bg-white border border-outline-variant rounded-lg flex items-center justify-center gap-2 hover:bg-surface-container-low transition-all font-label-md text-label-md text-on-surface-variant" id="reset-filter" type="button">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+                        Reset
+                    </button>
+</div>
+</div>
+</div>
+
+<!-- Tabel Riwayat Laporan -->
+<div class="soft-card rounded-2xl overflow-hidden">
+<div class="flex items-center justify-between p-card-padding pb-0">
+<h4 class="font-headline-sm text-headline-sm">Daftar Riwayat Laporan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="table-count-info">Menampilkan 0 dari 0 laporan</p>
+</div>
+<div class="overflow-x-auto custom-scroll p-card-padding">
+<table class="w-full min-w-[960px] border-collapse">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="text-left py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">ID Laporan</th>
+<th class="text-left py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Tanggal</th>
+<th class="text-left py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Lokasi</th>
+<th class="text-left py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Kecamatan</th>
+<th class="text-left py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Wilayah</th>
+<th class="text-right py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Volume Sampah</th>
+<th class="text-left py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Status</th>
+<th class="text-center py-3 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-white">Aksi</th>
+</tr>
+</thead>
+<tbody id="report-table-body">
+                        <!-- Baris tabel dirender otomatis oleh JavaScript -->
+                    </tbody>
+</table>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 px-card-padding pb-card-padding pt-2 border-t border-outline-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="pagination-info">Halaman 1 dari 1</p>
+<div class="flex items-center justify-center gap-2" id="pagination-controls">
+<!-- Tombol pagination dirender otomatis oleh JavaScript -->
+</div>
+</div>
+</div>
+</section>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+    .status-pill {
+        padding: 2px 10px;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    table thead th { position: sticky; top: 0; }
+    tbody tr:hover { background-color: #f3f3f3; }
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Dataset laporan dikirim dari Flask (route /report-history) sebagai JSON.
+    // Fallback ke array kosong kalau route belum mengirim data (report_history.js
+    // yang akan mengisi dari REPORTS_DATA ini, bukan hardcode di HTML).
+    const REPORTS_DATA = {{ reports|to_json }};
+</script>
+<script src="{% static 'js/report_history.js' %}"></script>
+{% endblock %}

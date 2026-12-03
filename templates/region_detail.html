@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Detail Wilayah - DLH DKI Jakarta AI{% endblock %}
+
+{% block extra_head %}
+<style>
+    .card-shadow { box-shadow: 0px 4px 20px -2px rgba(0, 0, 0, 0.05); }
+    .fill-icon { font-variation-settings: 'FILL' 1; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 10px; }
+</style>
+{% endblock %}
+
+{% block header %}
+<header class="flex justify-between items-center mb-8">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors" onclick="window.location.href='{% url 'prediction_map' %}'">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Detail Wilayah</h2>
+<p class="text-body-md text-on-surface-variant">Analisis prediktif mendalam untuk <span id="region-name-subtitle">{{ region_name |default:'Jakarta Timur' }}</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden md:block">
+<p class="text-label-md font-bold text-on-surface">Supervisor DLH</p>
+<p class="text-body-sm text-on-surface-variant">Admin Wilayah</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArPhIx16536UQNNvr2k-pd7PC7f4c5p7F_YZEqFj86AL1g3CUX7lFcyK3Pmft2S_LaM0JbBybAw0lb7-RmeNQL4Ixb531Bqq4TzSQDuJulZWQNsmTx9TY1-Z-sx8WOBTaIFojaGPP3e7lX0vxn5uMEKDllJtdPo9fu87wgDblLQa3qzLXM9eFi-uP0xLZy-c912JopX8DURJri7cGz-nuqRHX4bsTYbsxHdOF8L24dDOL8W0HB7cMsNQ"/>
+</div>
+</div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="bento-grid">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-[20px] p-card-padding card-shadow flex flex-col md:flex-row gap-8 items-center">
+<div class="w-full md:w-1/3 aspect-square bg-surface-container-low rounded-2xl flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-opacity-10 bg-primary"></div>
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD--H4zmHaDEkCmqEDAUztIUnMMH1M--rZQuPp-hQQQ-WmD6wroL0vPt67w4k8pMVJIiRzhnAR7GbA4gWlQO7qwdWIW_UB6hxrxb3jU7r_NDUvV8Bk2pBLS057w5ATuNabu4b4izoWbx1ysZ8M-STUuYnJVfpg9O9vb5XbP7YHAq-WUmevav1XHq8SlI8hAm6tEOLwyV_SAxp1mlXT2ICnw_zDHxQx7YzLLGVCtsMHOZktvSCXLXqoYSA"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-lg border border-outline-variant shadow-sm flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="text-label-sm text-on-surface uppercase">Live Tracking</span>
+</div>
+</div>
+<div class="flex-1 space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h3 class="text-headline-lg font-headline-lg text-on-surface" id="region-name">{{ region_name |default:'Jakarta Timur' }}</h3>
+<select class="h-8 text-label-sm font-bold border border-outline-variant rounded-lg px-2 bg-white text-primary cursor-pointer focus:ring-2 focus:ring-primary-container focus:outline-none" id="region-select" title="Ganti wilayah">
+<option value="pusat" {% if active_region == 'pusat' %}selected{% endif %}>Jakarta Pusat</option>
+<option value="utara" {% if active_region == 'utara' %}selected{% endif %}>Jakarta Utara</option>
+<option value="barat" {% if active_region == 'barat' %}selected{% endif %}>Jakarta Barat</option>
+<option value="selatan" {% if active_region == 'selatan' %}selected{% endif %}>Jakarta Selatan</option>
+<option value="timur" {% if active_region == 'timur' or not active_region %}selected{% endif %}>Jakarta Timur</option>
+<option value="seribu" {% if active_region == 'seribu' %}selected{% endif %}>Kepulauan Seribu</option>
+</select>
+</div>
+<p class="text-body-md text-on-surface-variant">Kode Wilayah: <span id="region-code">{{ region_code |default:'JKT-TM-04' }}</span></p>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-error-container text-on-error-container px-4 py-1.5 rounded-full text-label-md font-bold flex items-center gap-2" id="region-risk-badge">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                                Risiko Sangat Tinggi
+                            </span>
+<p class="text-body-sm text-on-surface-variant mt-2" id="last-update">Update terakhir: memuat...</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container border border-outline-variant">
+<p class="text-label-sm text-on-surface-variant uppercase">Prediksi Volume Sampah</p>
+<p class="text-headline-md font-headline-md text-primary mt-1" id="volume-value">2,320 <span class="text-body-md font-normal">Tons</span></p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container border border-outline-variant">
+<p class="text-label-sm text-on-surface-variant uppercase">Akurasi Prediksi</p>
+<p class="text-headline-md font-headline-md text-secondary mt-1" id="accuracy-value">98.4%</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-[20px] p-card-padding card-shadow">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-label-sm font-bold text-on-surface uppercase">Kondisi Lingkungan</h4>
+<span class="material-symbols-outlined text-on-surface-variant" id="weather-refresh-icon" title="Data cuaca live dari Open-Meteo">info</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]" id="weather-icon">sunny</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm text-on-surface" id="weather-desc">Memuat cuaca...</p>
+<p class="text-body-md text-on-surface-variant" id="weather-temp">Suhu saat ini: --°C</p>
+</div>
+</div>
+<hr class="border-outline-variant"/>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-body-sm text-on-surface-variant">Kelembaban</p>
+<p class="text-label-md font-bold text-on-surface" id="weather-humidity">--%</p>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">Kecepatan Angin</p>
+<p class="text-label-md font-bold text-on-surface" id="weather-wind">-- km/h</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-[20px] p-card-padding card-shadow h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h4 class="text-label-sm font-bold text-on-surface uppercase">Tren Volume Sampah 7 Hari Terakhir</h4>
+<p class="text-body-sm text-on-surface-variant">Berdasarkan data TPS real (SILIKA DLH DKI Jakarta) + simulasi harian</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded-full border border-outline text-label-sm hover:bg-surface-container-low">Harian</button>
+<button class="px-3 py-1 rounded-full bg-primary text-on-primary text-label-sm">Mingguan</button>
+</div>
+</div>
+<div class="flex-1 relative">
+<div class="absolute inset-0 flex items-end justify-between gap-2 px-2 pb-8" id="trend-chart-bars">
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 60%" data-bar-index="0">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="0">1.8k</div>
+</div>
+<div class="w-full bg-primary/15 rounded-t-lg relative group transition-all hover:bg-primary/25" style="height: 65%" data-bar-index="1">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="1">1.9k</div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg relative group transition-all hover:bg-primary/30" style="height: 80%" data-bar-index="2">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="2">2.1k</div>
+</div>
+<div class="w-full bg-primary/30 rounded-t-lg relative group transition-all hover:bg-primary/40" style="height: 100%" data-bar-index="3">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="3">2.3k</div>
+</div>
+<div class="w-full bg-primary/25 rounded-t-lg relative group transition-all hover:bg-primary/35" style="height: 85%" data-bar-index="4">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="4">2.2k</div>
+</div>
+<div class="w-full bg-primary/15 rounded-t-lg relative group transition-all hover:bg-primary/25" style="height: 70%" data-bar-index="5">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="5">2.0k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 62%" data-bar-index="6">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded" data-bar-tooltip="6">1.8k</div>
+</div>
+</div>
+<div class="absolute bottom-0 w-full flex justify-between px-2 text-body-sm text-on-surface-variant font-medium pt-2">
+<span>Sen</span><span>Sel</span><span>Rab</span><span class="text-primary font-bold">Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-[20px] p-card-padding card-shadow flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-label-sm font-bold text-on-surface uppercase">Event Terdekat</h4>
+<span class="material-symbols-outlined text-primary fill-icon">event_seat</span>
+</div>
+<div class="relative rounded-2xl overflow-hidden h-40 mb-4">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqU5aGWRwBu4QCdyx99DGRiRDrXoNALGXKYzBJXDqIWmTW4HDEqYjWwWFK8DkVh0sxbRjyrAlWCZCfsY_DeTahi_0H6oIvFQ6zNUDidWVk9lhVSapfDlcx0rNuwEwGzXEE48QoxaOdybCFbV5tT1PIplAQgEZRaXmaDStVpGhCyd9efO2JCiZgo8H71XX_6b_82Z83bKiYz_NaJgMlOoytUIZOlLvk0QVnTPBekkADLkNITNqr6ri3ng"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-label-sm font-bold text-white uppercase tracking-wider">Mendatang</p>
+<h5 class="text-headline-sm font-headline-sm text-white">Konser Besar di GBK</h5>
+</div>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">schedule</span>
+<div>
+<p class="text-label-md font-bold text-on-surface">15 Mei 2026 • 19:00</p>
+<p class="text-body-sm text-on-surface-variant">Prediksi lonjakan: +450 ton sampah</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">location_on</span>
+<p class="text-body-md text-on-surface-variant">Gelora Bung Karno, Senayan</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 bg-surface-container border border-primary/20 rounded-[24px] p-8 card-shadow flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-8">
+<div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center shadow-lg border-4 border-white">
+<span class="material-symbols-outlined text-[40px] text-on-primary-container">local_shipping</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary text-on-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-widest">AI Recommendation</span>
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Kebutuhan Armada: <span class="text-primary font-extrabold">18 Unit</span></h4>
+</div>
+<p class="text-body-lg text-on-surface-variant max-w-xl">
+                            Analisis AI mendeteksi <span class="font-bold text-on-surface">lonjakan signifikan</span> di wilayah ini akibat kombinasi cuaca dan aktivitas warga. Alokasi segera diperlukan untuk menjaga sanitasi kota.
+                        </p>
+</div>
+</div>
+<div class="flex flex-col gap-3 w-full md:w-auto">
+<button class="bg-primary text-on-primary font-bold px-8 py-4 rounded-[16px] flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all shadow-md" onclick="window.location.href='{% url 'fleet' %}'">
+                        View Fleet Recommendation
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-body-sm text-center text-on-surface-variant">Tersedia: 48 unit di pool terdekat</p>
+</div>
+</div>
+</div>
+
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-error text-on-error rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group overflow-hidden">
+<span class="material-symbols-outlined text-[28px] group-hover:hidden">emergency</span>
+<span class="hidden group-hover:block text-label-md font-bold px-4">Lapor Darurat</span>
+</button>
+</div>
+{% endblock %}
+
+{% block footer %}
+<footer class="mt-section-gap w-full py-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-bold text-primary">DLH DKI Jakarta</span>
+<span class="text-on-surface-variant">|</span>
+<p class="text-body-sm text-on-surface-variant">© 2026 Dinas Lingkungan Hidup DKI Jakarta. All Rights Reserved.</p>
+</div>
+</footer>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Wilayah awal dikirim dari Flask (route /region/<kode_wilayah>)
+    const INITIAL_REGION = "{{ active_region |default:'timur' }}";
+</script>
+<script src="{% static 'js/region_detail.js' %}"></script>
+{% endblock %}

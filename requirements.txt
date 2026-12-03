@@ -1,0 +1,19 @@
+# Web framework
+Django>=5.0,<5.2
+
+# Data & AI model (dipertahankan sama seperti versi Flask)
+pandas==2.2.3
+numpy==1.26.4
+openpyxl==3.1.5
+
+# Chatbot AI (Groq)
+requests==2.32.3
+
+# Utilitas
+python-dotenv==1.0.1
+
+# Static files di production (WhiteNoise, tanpa perlu Nginx utk static)
+whitenoise==6.7.0
+
+# Server produksi (opsional, untuk deploy di luar Vercel)
+gunicorn==23.0.0
